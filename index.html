@@ -133,8 +133,11 @@
   // Where the money goes. Change these, not the printed QR.
   const VENMO_USER = "asyed7871";
   const VENMO_NOTE = "Ahmed & Aalia wedding gift";
-  const CARD_URL = "https://www.theknot.com/us/ahmed-syed-and-aalia-mohammad-2026-12-12/registry";
-  const CARD_NOTE = "Opens our wedding fund on The Knot. Enter the amount there. Card adds a 2.5% fee.";
+  // Knot Wedding Fund checkout; it reads the gift amount from ?quantity= (tested 12/7/2026).
+  // The redirect param is required, without it the Knot returns a 404.
+  const KNOT_CHECKOUT = "https://www.theknot.com/registry/checkout/76954609/4291852d-48d0-421a-b643-85fa9c5e215b";
+  const KNOT_REGISTRY = "https://www.theknot.com/us/ahmed-syed-and-aalia-mohammad-2026-12-12/registry";
+  const CARD_NOTE = "Secure checkout through our Knot wedding fund. A 2.5% card fee is added.";
 
   const amts = [...document.querySelectorAll(".amt")];
   const other = document.getElementById("other");
@@ -142,7 +145,6 @@
   const venmo = document.getElementById("venmo");
   const card = document.getElementById("card");
   document.getElementById("cardNote").textContent = CARD_NOTE;
-  card.href = CARD_URL;
 
   let amount = 101;
 
@@ -159,6 +161,11 @@
     const q = { txn: "pay", audience: "private", recipients: VENMO_USER, note: VENMO_NOTE };
     if (ok) q.amount = amount.toFixed(2);
     venmo.href = "https://venmo.com/?" + Object.entries(q).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+
+    card.setAttribute("aria-disabled", String(!ok));
+    card.textContent = ok ? "Give " + fmt(amount) + " by card" : "Give by card";
+    const qty = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
+    card.href = KNOT_CHECKOUT + "?redirect=" + encodeURIComponent(KNOT_REGISTRY) + (ok ? "&quantity=" + qty : "");
   }
 
   amts.forEach(b => b.addEventListener("click", () => {
