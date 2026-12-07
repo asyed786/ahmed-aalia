@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmed &amp; Aalia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Ahmed &amp; Aalia">
+<meta property="og:description" content="Your presence and duas are the greatest gift of all.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f8f0e6;
+    --paper: #fffaf3;
+    --ink: #4a403d;
+    --ink-soft: #7a6e69;
+    --gold: #b08d57;
+    --gold-soft: #e6d6bc;
+    --venmo: #008cff;
+    --display: Didot, "Bodoni 72", "Cormorant Garamond", Georgia, serif;
+    --body: "Cormorant Garamond", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 19px;
+    line-height: 1.45;
+    padding: max(24px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+  }
+  .card {
+    max-width: 440px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    outline: 1px solid var(--gold-soft);
+    outline-offset: -8px;
+    padding: 36px 24px 28px;
+    text-align: center;
+  }
+  .emblem { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold-soft); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 34px;
+    letter-spacing: 0.08em;
+    margin: 18px 0 10px;
+  }
+  .rule { width: 84px; height: 1px; background: var(--gold); margin: 0 auto 18px; border: 0; }
+  .lede { font-style: italic; font-size: 22px; margin: 0 0 6px; }
+  .sub { margin: 0 0 26px; color: var(--ink-soft); }
+  h2 {
+    font-family: var(--body);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 14px;
+  }
+  .amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .amt {
+    font: inherit;
+    font-size: 21px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 999px;
+    padding: 10px 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .amt[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .other {
+    display: flex; align-items: center;
+    border: 1px solid var(--gold-soft); border-radius: 999px;
+    padding: 0 16px; font-size: 21px;
+  }
+  .other.on { border-color: var(--ink); }
+  .other span { color: var(--ink-soft); }
+  .other input {
+    font: inherit; color: var(--ink); width: 100%; min-width: 0;
+    border: 0; background: transparent; padding: 10px 4px; outline: none;
+  }
+  .other input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+  .pay { margin-top: 24px; display: grid; gap: 12px; }
+  .btn {
+    display: block; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px; font-weight: 600; letter-spacing: 0.01em;
+    border-radius: 14px; padding: 16px 12px;
+  }
+  .btn-venmo { background: var(--venmo); color: #fff; }
+  .btn-card { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+  .note { font-size: 15px; color: var(--ink-soft); margin: 2px 0 0; }
+  .foot { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--gold-soft); font-size: 17px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="emblem" src="emblem.jpg" alt="">
+  <h1>AHMED &amp; AALIA</h1>
+  <hr class="rule">
+  <p class="lede">Your presence and duas are the greatest gift of all.</p>
+  <p class="sub">If you wish to bless us, choose an amount below.</p>
+
+  <h2 id="choose">Choose amount</h2>
+  <div class="amounts" role="group" aria-labelledby="choose">
+    <button class="amt" type="button" data-v="51">$51</button>
+    <button class="amt" type="button" data-v="101" aria-pressed="true">$101</button>
+    <button class="amt" type="button" data-v="251">$251</button>
+    <button class="amt" type="button" data-v="501">$501</button>
+    <button class="amt" type="button" data-v="1001">$1,001</button>
+    <label class="other" id="otherWrap"><span>$</span><input id="other" type="text" inputmode="decimal" placeholder="Other" aria-label="Other amount"></label>
+  </div>
+
+  <div class="pay">
+    <a class="btn btn-venmo" id="venmo" href="#">Give $101 with Venmo</a>
+    <p class="note">No fees. Opens the Venmo app with the amount filled in.</p>
+    <a class="btn btn-card" id="card" href="#">Give by card</a>
+    <p class="note" id="cardNote"></p>
+  </div>
+
+  <p class="foot">Cash and checks are welcome in the box as well.</p>
+</main>
+<script>
+  // Where the money goes. Change these, not the printed QR.
+  const VENMO_USER = "asyed7871";
+  const VENMO_NOTE = "Ahmed & Aalia wedding gift";
+  const CARD_URL = "https://www.theknot.com/us/ahmed-syed-and-aalia-mohammad-2026-12-12/registry";
+  const CARD_NOTE = "Opens our wedding fund on The Knot. Enter the amount there. Card adds a 2.5% fee.";
+
+  const amts = [...document.querySelectorAll(".amt")];
+  const other = document.getElementById("other");
+  const otherWrap = document.getElementById("otherWrap");
+  const venmo = document.getElementById("venmo");
+  const card = document.getElementById("card");
+  document.getElementById("cardNote").textContent = CARD_NOTE;
+  card.href = CARD_URL;
+
+  let amount = 101;
+
+  function fmt(n) {
+    const cents = Number.isInteger(n) ? 0 : 2;
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: cents, maximumFractionDigits: cents });
+  }
+
+  function render() {
+    const ok = amount > 0;
+    venmo.setAttribute("aria-disabled", String(!ok));
+    venmo.textContent = ok ? "Give " + fmt(amount) + " with Venmo" : "Give with Venmo";
+    // encodeURIComponent, not URLSearchParams: the Venmo app shows "+" literally in the note.
+    const q = { txn: "pay", audience: "private", recipients: VENMO_USER, note: VENMO_NOTE };
+    if (ok) q.amount = amount.toFixed(2);
+    venmo.href = "https://venmo.com/?" + Object.entries(q).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+  }
+
+  amts.forEach(b => b.addEventListener("click", () => {
+    amts.forEach(x => x.removeAttribute("aria-pressed"));
+    b.setAttribute("aria-pressed", "true");
+    otherWrap.classList.remove("on");
+    other.value = "";
+    amount = Number(b.dataset.v);
+    render();
+  }));
+
+  other.addEventListener("input", () => {
+    amts.forEach(x => x.removeAttribute("aria-pressed"));
+    otherWrap.classList.add("on");
+    const n = Number(other.value.replace(/[^0-9.]/g, ""));
+    amount = Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
