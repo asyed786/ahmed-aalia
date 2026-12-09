@@ -118,11 +118,11 @@
 
   <h2 id="choose">Choose amount</h2>
   <div class="amounts" role="group" aria-labelledby="choose">
-    <button class="amt" type="button" data-v="51">$51</button>
-    <button class="amt" type="button" data-v="101" aria-pressed="true">$101</button>
-    <button class="amt" type="button" data-v="251">$251</button>
-    <button class="amt" type="button" data-v="501">$501</button>
-    <button class="amt" type="button" data-v="1001">$1,001</button>
+    <button class="amt" type="button" data-v="50">$50</button>
+    <button class="amt" type="button" data-v="100" aria-pressed="true">$100</button>
+    <button class="amt" type="button" data-v="250">$250</button>
+    <button class="amt" type="button" data-v="500">$500</button>
+    <button class="amt" type="button" data-v="1000">$1,000</button>
     <label class="other" id="otherWrap"><span>$</span><input id="other" type="text" inputmode="decimal" placeholder="Other" aria-label="Other amount"></label>
   </div>
 
@@ -181,7 +181,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ZELLE_ID).then(done, legacy); else legacy();
   });
 
-  let amount = 101;
+  let amount = 100;
 
   function fmt(n) {
     const cents = Number.isInteger(n) ? 0 : 2;
